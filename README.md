@@ -1,6 +1,9 @@
 # AI 缺口挖掘助手 · MVP
 
-> 版本：v0.5 ｜ 技术栈：Next.js 15 App Router + TypeScript ｜ 本地运行，无账号
+> 在线演示：https://ai-gap-mining-assistant-mvp.vercel.app
+> 部分网络环境需代理访问；若打不开，见下方「快速开始」本地运行。
+
+> 版本：v0.6 ｜ 技术栈：Next.js 15 App Router + TypeScript ｜ 本地运行，无账号
 >
 > 从文献 PDF 中抽取可回查证据 → 识别研究缺口 → 为每个缺口生成 3 个证据支撑、结合研究画像的选题 → 接受/驳回 → 导出 Markdown。
 
