@@ -1,6 +1,6 @@
 # AI 缺口挖掘助手 · MVP
 
-> 版本：v0.4 ｜ 技术栈：Next.js 15 App Router + TypeScript ｜ 本地运行，无账号
+> 版本：v0.5 ｜ 技术栈：Next.js 15 App Router + TypeScript ｜ 本地运行，无账号
 >
 > 从文献 PDF 中抽取可回查证据 → 识别研究缺口 → 为每个缺口生成 3 个证据支撑、结合研究画像的选题 → 接受/驳回 → 导出 Markdown。
 
@@ -56,6 +56,27 @@ export DEEPSEEK_API_KEY="你的 Key"
 export DEEPSEEK_MODEL="deepseek-flash"
 npm run dev
 ```
+
+### 如何用真实 Key 运行
+
+1. 在 `06-MVP/` 下创建 `.env.local`（`.gitignore` 的 `.env.*` 已忽略，`git status` 不应出现该文件）：
+
+```bash
+ANTHROPIC_AUTH_TOKEN=你的 DeepSeek Key
+ANTHROPIC_BASE_URL=https://api.deepseek.com/anthropic
+DEEPSEEK_MAX_COST_CNY_PER_RUN=0.5
+DEEPSEEK_MAX_COST_CNY_PER_DAY=2
+# 成本护栏需要单价；以下为保守示例，请按供应商实际价格调整
+DEEPSEEK_INPUT_PRICE_PER_M=2
+DEEPSEEK_OUTPUT_PRICE_PER_M=3
+```
+
+2. 运行 `npm run dev`，打开 <http://localhost:3000>。
+3. 上传 1–10 篇文本型 PDF 并开始分析；真实路径的响应为 `mode=real`、`parse_live=true`、`cache_only=false`，会调用 DeepSeek。11–100 篇仍只走上传清单/缓存，不解析正文。
+4. Key 只在服务端读取；不要把 `.env.local` 提交到仓库，也不要把 Key 写进前端、日志或截图。
+5. 未同时设置 `DEEPSEEK_INPUT_PRICE_PER_M` 与 `DEEPSEEK_OUTPUT_PRICE_PER_M` 时成本无法计算，预算护栏改用 `DEEPSEEK_MAX_TOKENS_PER_RUN` / `DEEPSEEK_MAX_TOKENS_PER_DAY` 的 token 上限。
+
+2026-12-03 已用 2 篇最小体积 PDF 实测：模型 `deepseek-flash`，`parse_live=true`，14 条证据、5 个缺口、15 个选题，估算成本 ¥0.164028；证据与耗时见 `tests/real-run-2026-12-03.json`，验收记录见 `验收报告.md` 第五节。
 
 没有 Key 时：
 
