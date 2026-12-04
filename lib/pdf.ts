@@ -167,6 +167,10 @@ export async function parsePdfFile(fileName: string, bytes: Uint8Array): Promise
 
   try {
     const pdfjs = await importPdfJs();
+    if (typeof globalThis.DOMMatrix === "undefined") {
+      const { DOMMatrix } = await import("@napi-rs/canvas");
+      globalThis.DOMMatrix = DOMMatrix as unknown as typeof globalThis.DOMMatrix;
+    }
     const assetRoot = path.join(process.cwd(), "node_modules", "pdfjs-dist");
     const loadingTask = pdfjs.getDocument({
       data: Uint8Array.from(bytes),
