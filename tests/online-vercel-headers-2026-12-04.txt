@@ -1,0 +1,30 @@
+# Vercel production headers observed via HTTPS_PROXY=http://127.0.0.1:7897
+# URL: https://ai-gap-mining-assistant-mvp.vercel.app
+# No Deployment ID was available without Vercel API auth; ETag + observation time used.
+
+## Final deployment after commit 76c6006 (outputFileTracingIncludes)
+# Observed 2026-12-04 11:49:01 CST
+HTTP/2 200
+date: Fri, 04 Dec 2026 03:49:01 GMT
+etag: "1bd1e81bfd9a2516d59115322941ba27"
+server: Vercel
+x-vercel-cache: PRERENDER
+x-vercel-id: sfo1::d6lg5-1796356140945-5a7207337913
+
+## Earlier deployment after commit 3eb8f38 (two changes; still DOMMatrix)
+# Observed 2026-12-04 11:41:03 CST
+# etag: "b3e2e0459ee0de009eee239f4a543fbd"
+# x-vercel-cache: PRERENDER
+# x-vercel-id: sfo1::lt7c9-1796355663490-1c063ed4128a
+
+## Earlier deployment after commit 2a9fe85 (DOMMatrix fallback; worker missing)
+# Observed 2026-12-04 11:45:33 CST
+# etag: "586b272de496bbf4e20764671c28d6eb"
+# x-vercel-cache: PRERENDER
+# x-vercel-id: sfo1::8gn8m-1796355933524-031b7aa266a1
+
+## Evidence gap
+# The first online failure (DOMMatrix) response body was overwritten by the second
+# failure before being copied. It is recorded by ETag/time and the error text in the
+# acceptance report/dialog; no raw body is available. The second failure body is saved
+# as online-b3-run-2026-12-04-fallback-failure.json.
