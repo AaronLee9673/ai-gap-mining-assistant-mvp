@@ -11,6 +11,7 @@
     "demo:regen": "node --experimental-strip-types scripts/regenerate-demo.mts"
   },
   "dependencies": {
+    "@napi-rs/canvas": "^0.1.88",
     "next": "15.5.29",
     "pdfjs-dist": "5.4.624",
     "react": "19.2.0",
